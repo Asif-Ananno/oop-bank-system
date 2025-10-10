@@ -1,38 +1,26 @@
+from bank.my_bank import Bank
 from bank.customer import Customer
-from bank.account import Account, SavingsAccount, CurrentAccount
 
-c1 = Customer("Asif Rahman", "Dhaka", "01765858455")
-s_acc1 = SavingsAccount(c1)
-c_acc1 = CurrentAccount(c1)
+# Create bank
+b = Bank("My Bank")
 
-#deposite
-s_acc1.deposite(1000)
-c_acc1.deposite(500)
+# Add customers
+c1 = Customer("Asif", "Dhaka", "012345")
+b.add_customer(c1)
 
-#withdraw
-s_acc1.withdraw(200)
-print("======================================")
-c_acc1.withdraw(700)
-print("======================================")
+# Open accounts
+acc1 = b.open_account(c1, "Savings")
 
-s_acc1.calculate_interest()
-print("======================================")
+# Deposit and withdraw via bank
+b.deposite(acc1.account_number, 5000)
+b.withdraw(acc1.account_number, 1000)
 
-# Display balances
-s_acc1.display_balance()
-print("======================================")
-c_acc1.display_balance()
-print("======================================")
-print("======================================")
 
-c2 = Customer("Ananno", "Dhaka", "01856550561")
-c2.display_info()
-print("======================================")
+c2 = Customer("Ananno","Dhaka", "0123466")
+b.add_customer(c2)
 
-acc2 = Account(c2)
-acc2.deposite(1000)
-print("======================================")
-acc2.display_balance()
-print("======================================")
-acc2.withdraw(200)
-acc2.display_balance()
+acc2 = b.open_account(c2,"Current")
+
+b.deposite(acc2.account_number,8000)
+
+b.transfer(acc2.account_number,acc1.account_number,4000)

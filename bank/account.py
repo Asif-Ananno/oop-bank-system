@@ -1,3 +1,5 @@
+from bank.transaction import Transaction
+
 class Account:
     account_counter = 1000
 
@@ -14,6 +16,8 @@ class Account:
         else:
             self.balance = self.balance + amount
             print(f"Deposited: {amount}. New Balance: {self.balance}")
+            t = Transaction(self,"deposite",amount)
+            t.display_transaction()
 
     def withdraw(self,amount):
         if amount<0:
@@ -25,6 +29,8 @@ class Account:
         else:
             self.balance = self.balance - amount
             print(f"Withdrew: {amount}. New Balance: {self.balance}")
+            t = Transaction(self, "Withdraw", amount)
+            t.display_transaction()
     
     def display_balance(self):
         print(f"Account {self.account_number} balance: {self.balance}")
@@ -51,5 +57,8 @@ class CurrentAccount(Account):
         else:
             self.balance = self.balance - amount
             print(f"Withdrew {amount}. New balance = {self.balance}")
+
+            t = Transaction(self, "Withdraw(current Acount)", amount)
+            t.display_transaction()
         
 
